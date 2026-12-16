@@ -612,5 +612,6 @@
   "item.biomemakeover.cracked_brick": "Ladrillo Roto",
   "item.biomemakeover.refined_pottery_sherd": "Fragmento de Cerámica de Herrero",
   "item.biomemakeover.worker_pottery_sherd": "Fragmento de cerámica de trabajo",
-  "item.biomemakeover.whinny_pottery_sherd": "Fragmento de Cerámica de Caballo"
+  "item.biomemakeover.whinny_pottery_sherd": "Fragmento de Cerámica de Caballo",
+  "info.biomemakeover.witch_hat": "La sueltan las brujas al morir a manos de un jugador (5% de probabilidad, más con Botín). Póntela en la cabeza y las brujas dejarán de atacarte y podrás hacer clic derecho sobre ellas para ver sus misiones. Entrega los objetos que piden para obtener recompensas."
 }

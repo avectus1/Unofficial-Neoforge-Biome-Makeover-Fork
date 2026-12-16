@@ -65,7 +65,7 @@ public class BMJEIPlugin implements IModPlugin {
     @Override
     public void registerGuiHandlers(IGuiHandlerRegistration registration) {
         registration.addRecipeClickArea(AltarScreen.class, 98, 53, 18, 18, ALTAR);
-        registration.addRecipeClickArea(WitchScreen.class, 7, 17, 102, 78, WITCH_REQUESTS, WITCH_REWARDS);
+        registration.addRecipeClickArea(WitchScreen.class, 7, 3, 100, 12, WITCH_REQUESTS, WITCH_REWARDS);
     }
 
     private abstract static class BaseCategory<T> implements IRecipeCategory<T> {

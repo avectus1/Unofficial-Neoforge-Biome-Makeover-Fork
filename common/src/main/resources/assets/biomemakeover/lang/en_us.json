@@ -638,5 +638,6 @@
   "recipe.biomemakeover.witch_requests": "Witch Quest Requests",
   "recipe.biomemakeover.witch_requests.note": "%s requests, weight %s",
   "recipe.biomemakeover.witch_rewards": "Witch Quest Rewards",
-  "recipe.biomemakeover.witch_rewards.note": "%s rewards"
+  "recipe.biomemakeover.witch_rewards.note": "%s rewards",
+  "info.biomemakeover.witch_hat": "Dropped by Witches when killed by a player (5% chance, higher with Looting). Wear it on your head and Witches stop attacking you and let you right-click them to see their quests. Turn in the requested items to get rewards."
 }

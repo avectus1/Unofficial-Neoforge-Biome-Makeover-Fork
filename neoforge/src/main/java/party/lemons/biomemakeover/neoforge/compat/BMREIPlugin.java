@@ -54,7 +54,7 @@ public class BMREIPlugin implements REIClientPlugin {
     @Override
     public void registerScreens(ScreenRegistry registry) {
         registry.registerContainerClickArea(new Rectangle(98, 53, 18, 18), AltarScreen.class, ALTAR);
-        registry.registerContainerClickArea(new Rectangle(7, 17, 102, 78), WitchScreen.class, WITCH_REQUESTS, WITCH_REWARDS);
+        registry.registerContainerClickArea(new Rectangle(7, 3, 100, 12), WitchScreen.class, WITCH_REQUESTS, WITCH_REWARDS);
     }
 
     private static class AltarDisplay extends BasicDisplay {
@@ -78,7 +78,7 @@ public class BMREIPlugin implements REIClientPlugin {
 
         private WitchQuestDisplay(BMRecipeViewerData.WitchQuestInfo info) {
             super(List.of(EntryIngredients.ofItemStacks(info.requests())),
-                    List.of(EntryIngredients.of(BMItems.WITCH_HAT.get())),
+                    List.of(),
                     Optional.of(info.id()));
             this.info = info;
         }
@@ -179,7 +179,8 @@ public class BMREIPlugin implements REIClientPlugin {
             int y = bounds.y + 31;
             slot(widgets, display.getInputEntries().get(0), bounds.x + 31, y, false);
             widgets.add(Widgets.createArrow(new Point(bounds.x + 61, y)));
-            slot(widgets, display.getOutputEntries().get(0), bounds.x + 104, y, true);
+            // The hat is what lets you trade, not a reward, so don't register it as an output.
+            slot(widgets, EntryIngredients.of(BMItems.WITCH_HAT.get()), bounds.x + 104, y, false);
             return widgets;
         }
     }

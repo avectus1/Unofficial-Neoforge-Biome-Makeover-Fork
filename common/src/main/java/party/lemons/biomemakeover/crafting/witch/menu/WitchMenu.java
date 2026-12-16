@@ -141,7 +141,8 @@ public class WitchMenu extends AbstractContainerMenu {
         {
             if(!container.getItem(0).isEmpty())
             {
-                playerEntity.drop(container.getItem(0), true);
+                // Previous reward still in the slot: give it back instead of throwing it on the ground.
+                playerEntity.getInventory().placeItemBackInInventory(container.removeItemNoUpdate(0));
             }
 
             if(!playerEntity.level().isClientSide()) BMAdvancements.WITCH_TRADE.trigger((ServerPlayer) playerEntity);

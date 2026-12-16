@@ -52,6 +52,7 @@ public class BMJEIPlugin implements IModPlugin {
         registration.addRecipes(ALTAR, BMRecipeViewerData.altarDisplays());
         registration.addRecipes(WITCH_REQUESTS, BMRecipeViewerData.witchQuestDisplays());
         registration.addRecipes(WITCH_REWARDS, BMRecipeViewerData.witchRewardDisplays());
+        registration.addItemStackInfo(BMItems.WITCH_HAT.get().getDefaultInstance(), Component.translatable("info.biomemakeover.witch_hat"));
     }
 
     @Override
@@ -63,7 +64,8 @@ public class BMJEIPlugin implements IModPlugin {
     @Override
     public void registerGuiHandlers(IGuiHandlerRegistration registration) {
         registration.addRecipeClickArea(AltarScreen.class, 98, 53, 18, 18, ALTAR);
-        registration.addRecipeClickArea(WitchScreen.class, 7, 17, 102, 78, WITCH_REQUESTS, WITCH_REWARDS);
+        // Only the "Quests" header: the old 7,17,102,78 area covered the quest buttons, so JEI ate the clicks.
+        registration.addRecipeClickArea(WitchScreen.class, 7, 3, 100, 12, WITCH_REQUESTS, WITCH_REWARDS);
     }
 
     private abstract static class BaseCategory<T> implements IRecipeCategory<T> {
@@ -135,7 +137,7 @@ public class BMJEIPlugin implements IModPlugin {
         @Override
         public void setRecipe(IRecipeLayoutBuilder builder, BMRecipeViewerData.WitchQuestInfo recipe, IFocusGroup focuses) {
             builder.addSlot(RecipeIngredientRole.INPUT, 31, 31).setStandardSlotBackground().addItemStacks(recipe.requests());
-            builder.addSlot(RecipeIngredientRole.OUTPUT, 104, 31).setOutputSlotBackground().addItemStack(BMItems.WITCH_HAT.get().getDefaultInstance());
+            builder.addSlot(RecipeIngredientRole.CATALYST, 104, 31).setStandardSlotBackground().addItemStack(BMItems.WITCH_HAT.get().getDefaultInstance());
         }
 
         @Override

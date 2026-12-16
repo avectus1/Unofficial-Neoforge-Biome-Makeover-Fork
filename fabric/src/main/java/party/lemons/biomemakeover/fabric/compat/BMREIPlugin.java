@@ -52,7 +52,7 @@ public class BMREIPlugin implements REIClientPlugin {
     @Override
     public void registerScreens(ScreenRegistry registry) {
         registry.registerContainerClickArea(new Rectangle(98, 53, 18, 18), AltarScreen.class, ALTAR);
-        registry.registerContainerClickArea(new Rectangle(7, 17, 102, 78), WitchScreen.class, WITCH_REQUESTS, WITCH_REWARDS);
+        registry.registerContainerClickArea(new Rectangle(7, 3, 100, 12), WitchScreen.class, WITCH_REQUESTS, WITCH_REWARDS);
     }
 
     private static class AltarDisplay extends BasicDisplay {
