@@ -8,6 +8,7 @@ import net.minecraft.world.entity.EquipmentSlot;
 import net.minecraft.world.item.ArmorItem;
 import net.minecraft.world.item.ArmorMaterial;
 import net.minecraft.world.item.Item;
+import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.Items;
 import net.minecraft.world.item.crafting.Ingredient;
 import party.lemons.biomemakeover.Constants;
@@ -27,6 +28,13 @@ public class HatItem extends ArmorItem
     public ResourceLocation getHatTexture()
     {
         return hatTexture;
+    }
+
+    // Hats have no durability (so they never break), which vanilla 1.21 treats as "not enchantable".
+    @Override
+    public boolean isEnchantable(ItemStack stack)
+    {
+        return stack.getCount() == 1;
     }
 
 

@@ -154,10 +154,10 @@ public class BMItems
 
         BMEntities.ATT_PROJECTILE_RESISTANCE.listen(a->{
             ArmorBuilder CLADDED_ARMOR_BUILDER = ArmorBuilder.create(ArmorMaterialRegistry.CLADDED_MATERIAL).attribute(ResourceLocation.parse("armor_proj_res"), BMEntities.ATT_PROJECTILE_RESISTANCE.get(), 1.5, AttributeModifier.Operation.ADD_MULTIPLIED_TOTAL);
-            Supplier<Item> CLADDED_HELMET = registerItem("cladded_helmet", CLADDED_ARMOR_BUILDER.build(ArmorItem.Type.HELMET, properties().stacksTo(1)));
-            Supplier<Item> CLADDED_CHESTPLATE = registerItem("cladded_chestplate", CLADDED_ARMOR_BUILDER.build(ArmorItem.Type.CHESTPLATE, properties().stacksTo(1)));
-            Supplier<Item> CLADDED_LEGGINGS = registerItem("cladded_leggings",CLADDED_ARMOR_BUILDER.build(ArmorItem.Type.LEGGINGS, properties().stacksTo(1)));
-            Supplier<Item> CLADDED_BOOTS = registerItem("cladded_boots", CLADDED_ARMOR_BUILDER.build(ArmorItem.Type.BOOTS, properties().stacksTo(1)));
+            Supplier<Item> CLADDED_HELMET = registerItem("cladded_helmet", CLADDED_ARMOR_BUILDER.build(ArmorItem.Type.HELMET, properties().stacksTo(1).durability(ArmorItem.Type.HELMET.getDurability(15))));
+            Supplier<Item> CLADDED_CHESTPLATE = registerItem("cladded_chestplate", CLADDED_ARMOR_BUILDER.build(ArmorItem.Type.CHESTPLATE, properties().stacksTo(1).durability(ArmorItem.Type.CHESTPLATE.getDurability(15))));
+            Supplier<Item> CLADDED_LEGGINGS = registerItem("cladded_leggings",CLADDED_ARMOR_BUILDER.build(ArmorItem.Type.LEGGINGS, properties().stacksTo(1).durability(ArmorItem.Type.LEGGINGS.getDurability(15))));
+            Supplier<Item> CLADDED_BOOTS = registerItem("cladded_boots", CLADDED_ARMOR_BUILDER.build(ArmorItem.Type.BOOTS, properties().stacksTo(1).durability(ArmorItem.Type.BOOTS.getDurability(15))));
         });
 
         ICON_ITEM.listen((i)->{
