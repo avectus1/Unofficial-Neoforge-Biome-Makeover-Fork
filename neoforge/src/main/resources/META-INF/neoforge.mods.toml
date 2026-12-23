@@ -13,6 +13,7 @@ Biome Makeover is a mod designed to update vanilla's biomes.
 Unofficial NeoForge 1.21.1 port, based on eirmax's Biome Makeover Continuation. Not affiliated with LASER KNIGHTS.
 '''
 logoFile = "refoxed-logo.png"
+iconFile = "refoxed-icon.png"
 
 [[dependencies.biomemakeover]]
 modId = "neoforge"
