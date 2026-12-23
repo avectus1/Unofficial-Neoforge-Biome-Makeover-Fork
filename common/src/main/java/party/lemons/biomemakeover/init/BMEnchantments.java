@@ -69,6 +69,13 @@ public class BMEnchantments {
         return enchantment.unwrapKey().map(tickableEnchantments::get).orElse(null);
     }
 
+    public static void removeTickableAttributes(LivingEntity entity, EquipmentSlot slot) {
+        ensureInitialized();
+        for (TickableAttributeEnchantment enchantment : tickableEnchantments.values()) {
+            enchantment.removeAttributes(entity, slot);
+        }
+    }
+
     public static int getItemEnchantmentLevel(ResourceKey<Enchantment> enchantment, ItemStack stack) {
         ItemEnchantments enchantments = EnchantmentHelper.getEnchantmentsForCrafting(stack);
         int level = 0;

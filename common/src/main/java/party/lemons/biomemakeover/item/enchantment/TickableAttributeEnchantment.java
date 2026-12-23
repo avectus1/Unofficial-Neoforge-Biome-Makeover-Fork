@@ -55,8 +55,10 @@ public class TickableAttributeEnchantment extends BMEnchantment
             if(entityAttributeInstance != null)
             {
                 AttributeModifier mod = attributeEntry.getValue();
-                entityAttributeInstance.removeModifier(mod);
-                entityAttributeInstance.addTransientModifier(new AttributeModifier(ResourceLocation.parse(String.valueOf(id)),  this.adjustModifierAmount(level, mod), mod.operation()));
+                // Modifiers are stored under the slot id, so that is the id that has to be replaced
+                ResourceLocation slotId = ResourceLocation.parse(String.valueOf(id));
+                entityAttributeInstance.removeModifier(slotId);
+                entityAttributeInstance.addTransientModifier(new AttributeModifier(slotId, this.adjustModifierAmount(level, mod), mod.operation()));
 
             }
         }
@@ -76,11 +78,7 @@ public class TickableAttributeEnchantment extends BMEnchantment
             AttributeInstance entityAttributeInstance = entity.getAttributes().getInstance(attributeEntry.getKey());
             if(entityAttributeInstance != null)
             {
-                AttributeModifier mod = entityAttributeInstance.getModifier(ResourceLocation.parse(String.valueOf(slotID)));
-                if(mod != null)
-                    entityAttributeInstance.removeModifier(mod);
-                else
-                    System.out.println("ERROR REMOVING MODIFIER: DOESNT EXIST??? : " );
+                entityAttributeInstance.removeModifier(ResourceLocation.parse(String.valueOf(slotID)));
             }
         }
     }

@@ -47,21 +47,9 @@ public abstract class LivingEntityMixin extends Entity
                 ItemStack st = pair.getSecond();
                 if(!hasStackEquipInSlot(st, pair.getFirst()))
                 {
-                    // Fixed: Use ItemEnchantments instead of Map, and proper enchantment iteration
-                    ItemEnchantments enchants = EnchantmentHelper.getEnchantmentsForCrafting(st);
-                    for(Holder<Enchantment> enchantmentHolder : enchants.keySet())
-                    {
-                        // Check if this enchantment is a TickableAttributeEnchantment by checking the registry key
-                        if(BMEnchantments.isTickableAttributeEnchantment(enchantmentHolder))
-                        {
-                            // Get the BMEnchantment instance and cast to TickableAttributeEnchantment
-                            TickableAttributeEnchantment tickable = BMEnchantments.getTickableAttributeEnchantment(enchantmentHolder);
-                            if(tickable != null)
-                            {
-                                tickable.removeAttributes((LivingEntity) (Object) this, pair.getFirst());
-                            }
-                        }
-                    }
+                    // The old stack may already be empty (shift-click) or have lost its curse,
+                    // so clear the slot without relying on the stack's enchantments
+                    BMEnchantments.removeTickableAttributes((LivingEntity) (Object) this, pair.getFirst());
                     it.remove();
                 }
             }
